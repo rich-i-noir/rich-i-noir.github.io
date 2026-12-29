@@ -23,3 +23,6 @@ window.RELEASES = [
 // Enquiry delivery: paste a form endpoint (for example https://formspree.io/f/xxxx)
 // registered to a rich.i noir inbox. While empty, the form says it cannot send.
 window.FORM_ENDPOINT = "https://formspree.io/f/mjyrlpzv";
+
+// Sends the "we have your enquiry" email after Formspree accepts. Empty turns it off.
+window.AUTOREPLY_ENDPOINT = "https://script.google.com/macros/s/AKfycbxFD5HAS6gDHOxGbxZZLmtjiq1ondVUFPluoNHvXLMx1U2mE7dOjW7dZGtujOAAbOtl/exec";

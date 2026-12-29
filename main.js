@@ -286,8 +286,11 @@
     try {
       const res = await fetch(window.FORM_ENDPOINT, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
       if (!res.ok) throw new Error(res.status);
+      // Confirmation email. The enquiry is already delivered, so a failure here stays silent.
+      if (window.AUTOREPLY_ENDPOINT)
+        fetch(window.AUTOREPLY_ENDPOINT, { method: "POST", mode: "no-cors", keepalive: true, body: new URLSearchParams(new FormData(form)) }).catch(() => {});
       form.reset();
-      say("Enquiry sent. You will get a reply by email.");
+      say("Enquiry sent. We will reply by email within 48 hours.");
     } catch {
       say("The enquiry did not send. Check your connection and try again.", true);
     }

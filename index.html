@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rich.i noir | Wellness Techno</title>
+<meta name="description" content="rich.i noir makes Wellness Techno: hypnotic low end, tuned frequencies and dark-room minimalism. Debut release Album 11 is in mastering.">
+<meta name="theme-color" content="#050505">
+<link rel="canonical" href="https://rich-i-noir.github.io/">
+<meta property="og:title" content="rich.i noir | Wellness Techno">
+<meta property="og:description" content="The Healing Techno. Debut release Album 11 is in mastering.">
+<meta property="og:image" content="https://rich-i-noir.github.io/assets/og.jpg">
+<meta property="og:url" content="https://rich-i-noir.github.io/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top" id="top">
+  <a class="brand" href="#top"><img src="assets/emblem-small.webp" alt="" width="34" height="34"><span>rich.i noir</span></a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <a href="#philosophy">Sound</a>
+    <a href="#story">Artist</a>
+    <a href="#releases">Releases</a>
+    <a href="#faq">FAQ</a>
+    <a href="#bookings">Bookings</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" aria-label="rich.i noir, Wellness Techno">
+    <canvas id="waves" aria-hidden="true"></canvas>
+    <div class="hero-core">
+      <img class="emblem" src="assets/emblem.webp" alt="rich.i noir emblem: a head inside two rings of sound" width="900" height="900" fetchpriority="high">
+      <h1>rich.i noir</h1>
+      <p class="tagline">Wellness Techno</p>
+    </div>
+    <a class="descend" href="#philosophy">Go deeper</a>
+  </section>
+
+  <section class="band" id="philosophy">
+    <p class="lede">A dark room, a kick you feel in your ribs, and a tone that stays long enough for your breathing to find it.</p>
+
+    <article class="def def-teal">
+      <h2>Wellness Techno</h2>
+      <p class="say">noun. Underground techno built so that you leave calmer than you arrived.</p>
+      <div class="cols">
+        <p>The club energy stays: rolling sub, a heartbeat pulse, acid lines that climb. What changes is the intent. Tension is released on purpose, breakdowns leave room to breathe, and singing bowls, chimes and drum skins sit inside the mix as instruments, not decoration.</p>
+        <p>The room matters as much as the record. Little light, few elements, nothing to perform for. You close your eyes and the loop does the rest.</p>
+      </div>
+    </article>
+
+    <article class="def def-amber">
+      <h2>The Healing Techno</h2>
+      <p class="say">noun. The same music, listened to as a practice.</p>
+      <div class="cols">
+        <p>Long hypnotic structures give a busy mind one steady thing to follow. Each track is tuned around one to three frequencies from the solfeggio tradition, and some passages use two slightly different tones to create a slow binaural beat.</p>
+        <p>“Healing” describes how it is meant to feel. It is music, not medicine, and it does not treat or cure any condition.</p>
+      </div>
+    </article>
+
+    <div class="beat">
+      <div class="beat-copy">
+        <h3>Two frequencies, one pulse</h3>
+        <p>Play a slightly different tone into each ear and you hear a slow throb that neither side contains. Move the slider to see it. It is silent here, and on real audio it needs headphones.</p>
+        <label for="diff">Difference between ears: <output id="diffOut">6 Hz</output></label>
+        <input id="diff" type="range" min="1" max="12" step="1" value="6">
+      </div>
+      <canvas id="beatCanvas" role="img" aria-label="Diagram: two waves of slightly different frequency and the pulse their sum creates"></canvas>
+    </div>
+  </section>
+
+  <section class="band story" id="story">
+    <h2>Sound built like architecture</h2>
+    <div class="story-grid">
+      <p class="pull">The bass is the floor. The tuning is the walls. Silence is the window.</p>
+      <div>
+        <p>rich.i noir builds tracks from the ground up, starting with a dry, tight sub and a kick that falls like a pulse. Every other layer has to earn its place above it.</p>
+        <p>The palette is small and deliberate: warehouse acid, a sparse guitarra portuguesa, tingsha and crystal bowls, Koshi chimes, medicine drum, breath, and now and then a spoken line in European Portuguese. No track uses all of them. Each one picks what its story needs.</p>
+        <p>The aim is a dancefloor that does something for the people on it. Loud enough to let go, patient enough to come back.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="releases">
+    <h2>Releases and downloads</h2>
+    <div id="releaseList"></div>
+    <noscript><p>Album 11 is in mastering. Downloads are not available yet.</p></noscript>
+  </section>
+
+  <section class="band" id="faq">
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>What is Wellness Techno?</summary><div><p>Underground techno made so that you leave calmer than you arrived. It keeps the drive of a club set and shapes it with breathing room, tuned tones and acoustic ritual instruments.</p></div></details>
+      <details><summary>What is The Healing Techno?</summary><div><p>The same sound, approached as a listening practice. “Healing” is about how it is meant to feel. It is not a medical or therapeutic treatment.</p></div></details>
+      <details><summary>When does Album 11 drop?</summary><div><p>It is in mastering and pre-release. No date has been announced yet. It will appear in Releases on this page.</p></div></details>
+      <details><summary>How do I book rich.i noir for a live set or immersive event?</summary><div><p>Use the <a href="#bookings">enquiry form</a>. Choose Live show or Wellness event, and include the date, city, venue and expected audience.</p></div></details>
+      <details><summary>Track downloads and licensing</summary><div><p>Downloads open with the release. Personal listening is covered by the <a href="licence.html">Audio and Download Licence</a>. Film, adverts, podcasts, public performance and other uses need written permission: send a Licensing enquiry.</p></div></details>
+      <details><summary>Is it safe to listen anywhere?</summary><div><p>Keep the volume comfortable and do not use deep listening or binaural passages while driving or operating machinery. If you have epilepsy, a heart condition or another medical concern, ask a clinician first.</p></div></details>
+    </div>
+  </section>
+
+  <section class="band" id="bookings">
+    <h2>Bookings, shows and enquiries</h2>
+    <form id="enquiry" class="card" novalidate>
+      <div class="row">
+        <label>Your name<input name="name" autocomplete="name" required maxlength="80"></label>
+        <label>Your email<input name="email" type="email" autocomplete="email" required maxlength="120"></label>
+      </div>
+      <label>Enquiry type
+        <select name="type" required>
+          <option value="">Choose one</option>
+          <option>Live Show / Club Set</option>
+          <option>Wellness / Immersive Event</option>
+          <option>Press / Collaboration</option>
+          <option>Licensing</option>
+        </select>
+      </label>
+      <label>Message<textarea name="message" rows="6" required maxlength="3000"></textarea></label>
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="trap" aria-hidden="true">
+      <p class="fine">Your details are used only to answer you. <a href="privacy.html">Privacy Policy</a>.</p>
+      <button type="submit" class="cta">Send enquiry</button>
+      <p id="formStatus" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <img src="assets/emblem-small.webp" alt="" width="72" height="72" loading="lazy">
+  <p class="foot-name">rich.i noir</p>
+  <nav aria-label="Footer">
+    <a href="#philosophy">Sound</a><a href="#releases">Releases</a><a href="#faq">FAQ</a><a href="#bookings">Bookings</a>
+  </nav>
+  <nav aria-label="Legal">
+    <a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="licence.html">Audio and Download Licence</a><a href="copyright.html">Copyright Notice</a>
+  </nav>
+  <p class="fine">© 2026 rich.i noir. All rights reserved.</p>
+</footer>
+
+<dialog id="drawer" aria-labelledby="drawerTitle">
+  <button class="close" data-close>Close</button>
+  <h2 id="drawerTitle"></h2>
+  <p id="drawerNote"></p>
+  <ul id="drawerFiles"></ul>
+  <p class="fine">Downloads are covered by the <a href="licence.html">Audio and Download Licence</a>.</p>
+</dialog>
+
+<script src="releases.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

@@ -22,4 +22,4 @@ window.RELEASES = [
 
 // Enquiry delivery: paste a form endpoint (for example https://formspree.io/f/xxxx)
 // registered to a rich.i noir inbox. While empty, the form says it cannot send.
-window.FORM_ENDPOINT = "";
+window.FORM_ENDPOINT = "https://formspree.io/f/mjyrlpzv";

@@ -7,10 +7,11 @@ window.RELEASES = [
     title: "Album 11",
     kind: "Debut album",
     status: "Mastering / Pre-Release",
-    summary: "Eleven tracks of hypnotic low end, tuned tones and ritual percussion. The debut from rich.i noir.",
-    // Replace null with a title when it is ready to be public.
+    summary: "Eleven journeys of acid, hypnotic low end, tuned frequencies and tribal ceremony. The debut from rich.i noir.",
+    // A track is null (not announced), "Title", or
+    // { title: "Title", src: "audio/album-11/01-title.mp3" } to play it on the site (MP3 only, keep WAV off the site).
     tracks: [null, null, null, null, null, null, null, null, null, null, null],
-    cover: "", // e.g. "assets/covers/album-11.jpg". Empty draws the placeholder art.
+    cover: "assets/covers/album-11.webp", // empty draws placeholder art
     downloads: [
       { label: "Full album, MP3 (.zip)", url: "" },
       { label: "Full album, WAV (.zip)", url: "" },

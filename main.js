@@ -30,6 +30,7 @@
   // Hero: two frequencies entering from either side and meeting behind the emblem.
   const p = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5, force: 0, tforce: 0 };
   const hero = $(".hero");
+  const rewind = $(".rewind");
   let scroll = 0, born = 0;
   const redraw = stage($("#waves"), (ctx, w, h, t) => {
     born = born || t;
@@ -91,8 +92,17 @@
   addEventListener("scroll", () => {
     scroll = Math.min(scrollY / innerHeight, 1);
     hero.style.setProperty("--scroll", scroll.toFixed(3));
-    $("#top").classList.toggle("solid", scrollY > 40);
+    $(".top").classList.toggle("solid", scrollY > 40);
+    rewind.classList.toggle("on", scrollY > innerHeight * 0.6);
+    rewind.style.setProperty("--p", scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight));
   }, { passive: true });
+
+  // Rewind: spin the platter backwards while the page runs back to the top.
+  rewind.addEventListener("click", () => {
+    rewind.classList.remove("spin");
+    void rewind.offsetWidth; // restart the animation
+    rewind.classList.add("spin");
+  });
 
   // Binaural diagram: two tones and the beat their sum makes.
   const diff = $("#diff");
@@ -112,6 +122,41 @@
     wave(h * 0.75, h * 0.2, "rgba(244,246,247,.85)", (u) => (l(u) + r(u)) / 2);
   });
   diff.addEventListener("input", () => { $("#diffOut").textContent = diff.value + " Hz"; redrawBeat(); });
+
+  // The two tones, made by the browser: one per ear.
+  const toneBtn = $("#toneBtn");
+  let tone = null;
+  function toneStop() {
+    if (!tone) return;
+    const { ac, gain } = tone;
+    tone = null;
+    gain.gain.setTargetAtTime(0, ac.currentTime, 0.08);
+    setTimeout(() => ac.close(), 500);
+    toneBtn.textContent = "Play the two tones";
+    toneBtn.setAttribute("aria-pressed", "false");
+  }
+  const toneStart = () => {
+    const ac = new (window.AudioContext || window.webkitAudioContext)();
+    const gain = ac.createGain();
+    gain.gain.value = 0;
+    gain.gain.setTargetAtTime(0.07, ac.currentTime, 0.3); // quiet, with a soft fade in
+    gain.connect(ac.destination);
+    const ears = [-1, 1].map((side) => {
+      const osc = ac.createOscillator(), pan = ac.createStereoPanner();
+      osc.frequency.value = side < 0 ? 200 : 200 + +diff.value;
+      pan.pan.value = side;
+      osc.connect(pan).connect(gain);
+      osc.start();
+      return osc;
+    });
+    tone = { ac, gain, right: ears[1] };
+    toneBtn.textContent = "Stop the tones";
+    toneBtn.setAttribute("aria-pressed", "true");
+    $("#audio").pause();
+  };
+  toneBtn.addEventListener("click", () => tone ? toneStop() : toneStart());
+  diff.addEventListener("input", () => tone && tone.right.frequency.setTargetAtTime(200 + +diff.value, tone.ac.currentTime, 0.05));
+  document.addEventListener("visibilitychange", () => document.hidden && toneStop());
 
   // Releases
   const el = (tag, props = {}, ...kids) => {
@@ -135,6 +180,77 @@
                          : el("span", {}, d.label, el("em", { textContent: "Not yet available" })))));
     drawer.showModal();
   };
+  // Player: one queue across every release. A plain <audio> element keeps playing with the screen off.
+  const audio = $("#audio"), seek = $("#seek"), playBtn = $("#play"), shuffleBtn = $("#shuffle");
+  const queue = [];
+  let current = 0, shuffle = false, played = [];
+  const trackRow = (r, t) => {
+    const title = typeof t === "string" ? t : t && t.title;
+    const li = el("li", { className: title ? "" : "tba" });
+    if (t && t.src) {
+      const i = queue.push({ title, src: t.src, album: r.title, cover: r.cover }) - 1;
+      const b = el("button", { type: "button", textContent: title });
+      b.addEventListener("click", () => load(i, true));
+      queue[i].row = li;
+      li.append(b);
+    } else li.textContent = title || "Title to be announced";
+    return li;
+  };
+  const clock = (s) => isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}` : "0:00";
+  const load = (i, start) => {
+    const q = queue[i];
+    if (!q) return;
+    current = i;
+    audio.src = q.src;
+    $("#nowTitle").textContent = q.title;
+    $("#nowSub").textContent = "rich.i noir, " + q.album;
+    queue.forEach((x) => x.row.classList.toggle("playing", x === q));
+    if ("mediaSession" in navigator) {
+      navigator.mediaSession.metadata = new MediaMetadata({ title: q.title, artist: "rich.i noir", album: q.album,
+        artwork: q.cover ? [{ src: new URL(q.cover, location.href).href }] : [] });
+    }
+    if (start) { toneStop(); audio.play().catch(() => {}); }
+  };
+  const step = (dir) => {
+    if (!queue.length) return;
+    let i = (current + dir + queue.length) % queue.length;
+    if (shuffle && dir > 0 && queue.length > 1) {
+      played.push(current);
+      const left = queue.map((_, n) => n).filter((n) => !played.includes(n));
+      if (!left.length) played = [current];
+      const pool = left.length ? left : queue.map((_, n) => n).filter((n) => n !== current);
+      i = pool[Math.floor(Math.random() * pool.length)];
+    } else if (shuffle && dir < 0 && played.length) i = played.pop();
+    load(i, true);
+  };
+  playBtn.addEventListener("click", () => { if (audio.paused) { toneStop(); audio.play().catch(() => {}); } else audio.pause(); });
+  $("#next").addEventListener("click", () => step(1));
+  $("#prev").addEventListener("click", () => audio.currentTime > 4 ? (audio.currentTime = 0) : step(-1));
+  shuffleBtn.addEventListener("click", () => { shuffle = !shuffle; played = []; shuffleBtn.setAttribute("aria-pressed", shuffle); });
+  const playing = () => {
+    playBtn.classList.toggle("on", !audio.paused);
+    playBtn.setAttribute("aria-label", audio.paused ? "Play" : "Pause");
+    if (!audio.paused) { $("#player").classList.add("docked"); document.body.classList.add("has-player"); }
+  };
+  audio.addEventListener("play", playing);
+  audio.addEventListener("pause", playing);
+  audio.addEventListener("ended", () => step(1));
+  audio.addEventListener("error", () => { if (audio.getAttribute("src")) $("#nowSub").textContent = "This track did not load. Try another one."; });
+  audio.addEventListener("timeupdate", () => {
+    $("#tNow").textContent = clock(audio.currentTime);
+    $("#tEnd").textContent = clock(audio.duration);
+    if (audio.duration) seek.value = (audio.currentTime / audio.duration) * 1000;
+  });
+  seek.addEventListener("input", () => { if (audio.duration) audio.currentTime = (seek.value / 1000) * audio.duration; });
+  if ("mediaSession" in navigator) {
+    const ms = navigator.mediaSession;
+    ms.setActionHandler("play", () => audio.play());
+    ms.setActionHandler("pause", () => audio.pause());
+    ms.setActionHandler("previoustrack", () => step(-1));
+    ms.setActionHandler("nexttrack", () => step(1));
+    ms.setActionHandler("seekto", (d) => { audio.currentTime = d.seekTime; });
+  }
+
   for (const r of window.RELEASES) {
     const open = el("button", { className: "cta", type: "button", textContent: "Download album / EPK" });
     open.addEventListener("click", () => openDrawer(r));
@@ -144,10 +260,12 @@
         el("h3", { textContent: r.title }),
         el("p", { className: "status", textContent: `${r.kind}. Status: ${r.status}` }),
         el("p", { textContent: r.summary }),
-        el("ol", { className: "tracks" }, ...r.tracks.map((t) =>
-          el("li", { textContent: t || "Title to be announced", className: t ? "" : "tba" }))),
+        el("ol", { className: "tracks" }, ...r.tracks.map((t) => trackRow(r, t))),
         open)));
   }
+  // Cue the first track, or switch the controls off until there is one.
+  if (queue.length) load(0, false);
+  else document.querySelectorAll("#player button, #seek").forEach((b) => (b.disabled = true));
   drawer.addEventListener("click", (e) => { if (e.target === drawer || e.target.closest("[data-close]")) drawer.close(); });
 
   // Enquiry form
